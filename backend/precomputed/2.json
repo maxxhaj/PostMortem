@@ -1,0 +1,257 @@
+[
+  {
+    "stage": "stage3",
+    "status": "completed",
+    "summary": {
+      "priority_score": 183434.32181673052,
+      "priority_basis": "OBSERVED",
+      "confidence": "HIGH",
+      "kpi_names": [
+        "orders_count",
+        "revenue",
+        "units_sold"
+      ],
+      "window_start_day": 86,
+      "window_end_day": 92
+    }
+  },
+  {
+    "stage": "stage4",
+    "status": "completed",
+    "summary": {
+      "slice_count": 96,
+      "top_slices": [
+        {
+          "kpi_name": "revenue",
+          "dimension": "region",
+          "slice_value": "MT",
+          "deviation_pct": 15085.288813161207,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "revenue",
+          "dimension": "region",
+          "slice_value": "MA",
+          "deviation_pct": 4085.8948167739313,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "units_sold",
+          "dimension": "region",
+          "slice_value": "MT",
+          "deviation_pct": 2100.0,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "revenue",
+          "dimension": "region",
+          "slice_value": "PA",
+          "deviation_pct": 1302.8674901325355,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "revenue",
+          "dimension": "region",
+          "slice_value": "MS",
+          "deviation_pct": 1148.9418855822405,
+          "eligibility": "ELIGIBLE"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "stage5a_5c",
+    "status": "completed",
+    "summary": {
+      "top_cause": "product_outage",
+      "confidence": "LOW",
+      "borrowed_count": 0
+    }
+  },
+  {
+    "stage": "stage5b",
+    "status": "completed",
+    "summary": {
+      "fork_reason": "narrow margin (0.00) + 3 dimensions concentrating independently",
+      "shares": {
+        "competitor_launch+inventory_shortage+marketing_cut+product_outage+seasonal": 0.7031191972041132,
+        "unexplained": 0.29688080279588686
+      }
+    }
+  },
+  {
+    "stage": "stage6",
+    "status": "completed",
+    "summary": {
+      "evidence_count": 0
+    }
+  },
+  {
+    "stage": "stage7",
+    "status": "completed",
+    "summary": {
+      "abstained": false,
+      "hypothesis_count": 5,
+      "top_hypothesis_id": "H_JOINT_0",
+      "hypotheses": [
+        {
+          "hypothesis_id": "H_JOINT_0",
+          "member_causes": [
+            "competitor_launch",
+            "inventory_shortage",
+            "marketing_cut",
+            "product_outage",
+            "seasonal"
+          ],
+          "confidence_bucket": "POSSIBLE",
+          "rank": 1,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_product_outage",
+          "member_causes": [
+            "product_outage"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 2,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_marketing_cut",
+          "member_causes": [
+            "marketing_cut"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 2,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_competitor_launch",
+          "member_causes": [
+            "competitor_launch"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 2,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_inventory_shortage",
+          "member_causes": [
+            "inventory_shortage"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 5,
+          "evidence_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "stage": "stage8",
+    "status": "completed",
+    "summary": {
+      "abstained_upstream": false,
+      "estimate_count": 5,
+      "trajectories": {
+        "H_JOINT_0": [
+          {
+            "day_offset": 86,
+            "observed_value": 69251.8499792099,
+            "baseline_value": 17372.341933250427,
+            "counterfactual_value": 32774.37193059055,
+            "estimated_impact": -36477.478048619356
+          },
+          {
+            "day_offset": 87,
+            "observed_value": 38568.72753314972,
+            "baseline_value": 17372.341933250427,
+            "counterfactual_value": 23665.141906519704,
+            "estimated_impact": -14903.585626630018
+          },
+          {
+            "day_offset": 88,
+            "observed_value": 67478.57267532349,
+            "baseline_value": 17372.341933250427,
+            "counterfactual_value": 32247.91994103302,
+            "estimated_impact": -35230.652734290474
+          },
+          {
+            "day_offset": 89,
+            "observed_value": 40559.80000820159,
+            "baseline_value": 17749.37504863739,
+            "counterfactual_value": 24521.352322748142,
+            "estimated_impact": -16038.447685453451
+          },
+          {
+            "day_offset": 90,
+            "observed_value": 35707.51119289398,
+            "baseline_value": 18773.269400978086,
+            "counterfactual_value": 23800.720698901736,
+            "estimated_impact": -11906.790493992245
+          },
+          {
+            "day_offset": 91,
+            "observed_value": 60605.311265945435,
+            "baseline_value": 27463.01121149063,
+            "counterfactual_value": 37302.32385815933,
+            "estimated_impact": -23302.987407786102
+          },
+          {
+            "day_offset": 92,
+            "observed_value": 24503.34998588562,
+            "baseline_value": 37138.11936302185,
+            "counterfactual_value": 33387.09888719676,
+            "estimated_impact": 8883.748901311137
+          }
+        ]
+      },
+      "kpi_name": "revenue",
+      "kpi_is_dollar_denominated": true
+    }
+  },
+  {
+    "stage": "stage9",
+    "status": "completed",
+    "summary": {
+      "decision_status": "MONITORING_RECOMMENDED",
+      "action_type": "INVESTIGATE",
+      "primary_owner": "marketing",
+      "primary_hypothesis_id": "H_JOINT_0",
+      "expected_impact": -128976.1930954605,
+      "impact_lower": -154745.65522704326,
+      "impact_upper": -103206.73096387777,
+      "kpi_name": "revenue",
+      "kpi_is_dollar_denominated": true
+    }
+  },
+  {
+    "stage": "stage10_11",
+    "status": "completed",
+    "summary": {
+      "executive": {
+        "narrative": "Between days 86 and 92, the KPI set of orders_count, revenue, and units_sold showed a SPIKE, with an observed priority impact of $183,434.32. The largest revenue and units_sold spikes were concentrated in region MT, with additional revenue spikes in MA, PA, and MS. This matters this week because the move is large and concentrated in a few regions, so it can quickly affect revenue and fulfillment planning. Take the recommended action: INVESTIGATE the lever investigate_competitor_activity + replenish_inventory + restore_marketing_spend + restore_reliability, owned by marketing.",
+        "usage": {
+          "input_tokens": 818,
+          "output_tokens": 128
+        }
+      },
+      "analyst": {
+        "narrative": "The KPI link was built with a DAG-constrained lag-and-direction signal plus a correlation check (`DAG_AND_CORRELATION`), and confidence is `HIGH` because the linked movement is supported by that combined evidence over the window from day 86 to 92. The most unusual slice is `revenue` in region `MT` with `deviation_pct` 15085.2888, followed by `revenue` in `MA` and `units_sold` in `MT`; all listed slices are `ELIGIBLE`, which means they passed the pipeline\u2019s eligibility filter and are the slices to trust for follow-up. Since `priority_basis` is `OBSERVED`, the dollar impact was computed from observed data for this incident. A concrete next step is to query day 86\u201392 records for `revenue`, `units_sold`, and `orders_count` broken out by `region`, starting with `MT`, to verify whether the spike is concentrated there.",
+        "usage": {
+          "input_tokens": 797,
+          "output_tokens": 202
+        }
+      }
+    }
+  },
+  {
+    "stage": "verification",
+    "status": "completed",
+    "summary": {
+      "matched_event_type": "product_outage",
+      "top1_hit": true,
+      "top3_hit": true,
+      "counterfactual_mae": null
+    }
+  }
+]

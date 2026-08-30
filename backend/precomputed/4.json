@@ -1,0 +1,221 @@
+[
+  {
+    "stage": "stage3",
+    "status": "completed",
+    "summary": {
+      "priority_score": null,
+      "priority_basis": "PROJECTED_UNAVAILABLE",
+      "confidence": "HIGH",
+      "kpi_names": [
+        "orders_count",
+        "units_sold"
+      ],
+      "window_start_day": 75,
+      "window_end_day": 76
+    }
+  },
+  {
+    "stage": "stage4",
+    "status": "completed",
+    "summary": {
+      "slice_count": 66,
+      "top_slices": [
+        {
+          "kpi_name": "orders_count",
+          "dimension": "region",
+          "slice_value": "CE",
+          "deviation_pct": -100.0,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "orders_count",
+          "dimension": "region",
+          "slice_value": "MS",
+          "deviation_pct": -100.0,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "orders_count",
+          "dimension": "region",
+          "slice_value": "MT",
+          "deviation_pct": -100.0,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "orders_count",
+          "dimension": "region",
+          "slice_value": "PI",
+          "deviation_pct": -100.0,
+          "eligibility": "ELIGIBLE"
+        },
+        {
+          "kpi_name": "units_sold",
+          "dimension": "region",
+          "slice_value": "CE",
+          "deviation_pct": -100.0,
+          "eligibility": "ELIGIBLE"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "stage5a_5c",
+    "status": "completed",
+    "summary": {
+      "top_cause": "product_outage",
+      "confidence": "LOW",
+      "borrowed_count": 0
+    }
+  },
+  {
+    "stage": "stage5b",
+    "status": "completed",
+    "summary": {
+      "fork_reason": "narrow margin (0.00) + 3 dimensions concentrating independently",
+      "shares": {
+        "competitor_launch+inventory_shortage+marketing_cut+product_outage+seasonal": 0.5015240520373369,
+        "unexplained": 0.49847594796266315
+      }
+    }
+  },
+  {
+    "stage": "stage6",
+    "status": "completed",
+    "summary": {
+      "evidence_count": 0
+    }
+  },
+  {
+    "stage": "stage7",
+    "status": "completed",
+    "summary": {
+      "abstained": false,
+      "hypothesis_count": 5,
+      "top_hypothesis_id": "H_JOINT_0",
+      "hypotheses": [
+        {
+          "hypothesis_id": "H_JOINT_0",
+          "member_causes": [
+            "competitor_launch",
+            "inventory_shortage",
+            "marketing_cut",
+            "product_outage",
+            "seasonal"
+          ],
+          "confidence_bucket": "POSSIBLE",
+          "rank": 1,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_product_outage",
+          "member_causes": [
+            "product_outage"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 2,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_marketing_cut",
+          "member_causes": [
+            "marketing_cut"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 2,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_competitor_launch",
+          "member_causes": [
+            "competitor_launch"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 2,
+          "evidence_count": 0
+        },
+        {
+          "hypothesis_id": "H_inventory_shortage",
+          "member_causes": [
+            "inventory_shortage"
+          ],
+          "confidence_bucket": "UNKNOWN",
+          "rank": 5,
+          "evidence_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "stage": "stage8",
+    "status": "completed",
+    "summary": {
+      "abstained_upstream": false,
+      "estimate_count": 5,
+      "trajectories": {
+        "H_JOINT_0": [
+          {
+            "day_offset": 75,
+            "observed_value": 69.0,
+            "baseline_value": 120.0,
+            "counterfactual_value": 94.57772665390418,
+            "estimated_impact": 25.57772665390418
+          },
+          {
+            "day_offset": 76,
+            "observed_value": 74.0,
+            "baseline_value": 114.5,
+            "counterfactual_value": 94.31172410751213,
+            "estimated_impact": 20.311724107512134
+          }
+        ]
+      },
+      "kpi_name": "orders_count",
+      "kpi_is_dollar_denominated": false
+    }
+  },
+  {
+    "stage": "stage9",
+    "status": "completed",
+    "summary": {
+      "decision_status": "MONITORING_RECOMMENDED",
+      "action_type": "INVESTIGATE",
+      "primary_owner": "marketing",
+      "primary_hypothesis_id": "H_JOINT_0",
+      "expected_impact": 45.8894507614163,
+      "impact_lower": 9.476173864816467,
+      "impact_upper": 82.30272765801612,
+      "kpi_name": "orders_count",
+      "kpi_is_dollar_denominated": false
+    }
+  },
+  {
+    "stage": "stage10_11",
+    "status": "completed",
+    "summary": {
+      "executive": {
+        "narrative": "Between day 75 and day 76, **orders_count** and **units_sold** were affected, with the top regional slices showing **100% drops** in orders_count for **CE, MS, MT, and PI**, and a **100% drop** in units_sold for **CE**. Dollar impact could not be computed for this incident, so the business impact is described by the full-loss movement in these KPI slices during this window. This matters this week because the declines span multiple regions and the linked KPIs moved together under a DAG-and-direction co-movement signal. Concrete action: **INVESTIGATE** the lever **investigate_competitor_activity + replenish_inventory + restore_marketing_spend + restore_reliability**, owned by **marketing**.",
+        "usage": {
+          "input_tokens": 786,
+          "output_tokens": 161
+        }
+      },
+      "analyst": {
+        "narrative": "The KPI linkage used a DAG-constrained signal plus lag-and-direction co-movement (`DAG_AND_CORRELATION`), and confidence is `HIGH` because the system found a clear linked movement pattern across the KPIs in the window from day 75 to 76. Dollar impact could not be computed for this incident because `priority_basis` is `PROJECTED_UNAVAILABLE`. The most unusual slices are the `region` slices `CE`, `MS`, `MT`, and `PI` for `orders_count`, plus `CE` for `units_sold`, each with a `-100.0%` deviation; all are marked `ELIGIBLE`, which means they were considered valid slices for ranking and should be taken more seriously than ineligible ones. A concrete next step is to query `orders_count` and `units_sold` by `region` for days 75\u201376, with a focus on `CE`, `MS`, `MT`, and `PI`, and compare those counts to the prior baseline to verify the drop pattern.",
+        "usage": {
+          "input_tokens": 765,
+          "output_tokens": 216
+        }
+      }
+    }
+  },
+  {
+    "stage": "verification",
+    "status": "completed",
+    "summary": {
+      "matched_event_type": "product_outage",
+      "top1_hit": true,
+      "top3_hit": true,
+      "counterfactual_mae": null
+    }
+  }
+]
