@@ -113,7 +113,7 @@ ps3-businessintelligence-ai/
 
 | Role | Handle | Owns |
 |---|---|---|
-| UNKNOWN — needs human input | `mdminhaj-2106` (repo owner) | |
+| UNKNOWN — needs human input | `maxxhaj` (repo owner) | |
 
 ## Validation Gate
 
